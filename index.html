@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Student Brain Moments - Sports Medicine Blog</title>
+    <style>
+        :root {
+            --color-primary: #2160a8;
+            --color-primary-light: #3a7bc8;
+            --color-accent: #f39c12;
+            --color-dark: #1a1a1a;
+            --color-light-bg: #f8f9fa;
+            --color-white: #ffffff;
+            --color-text: #333333;
+            --color-text-light: #666666;
+            --color-border: #e0e0e0;
+            --color-success: #27ae60;
+            --color-warning: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--color-text);
+            background-color: var(--color-light-bg);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+            color: var(--color-white);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        nav {
+            background-color: var(--color-white);
+            padding: 1rem 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--color-accent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .blog-card {
+            background: var(--color-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog-card-header {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 1.5rem;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .blog-card-body {
+            padding: 1.5rem;
+        }
+
+        .blog-card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .blog-category {
+            display: inline-block;
+            background: var(--color-accent);
+            color: var(--color-white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-card p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: var(--color-accent);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--color-border);
+            background: var(--color-white);
+            color: var(--color-text);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        .post-detail {
+            background: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 2rem auto;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-detail h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .post-detail-meta {
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 1rem;
+        }
+
+        .post-detail-content {
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: 2rem;
+        }
+
+        .post-detail-content h3 {
+            color: var(--color-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        .post-detail-content ul,
+        .post-detail-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .post-detail-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .subscribe-section {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .subscribe-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subscribe-input {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 400px;
+            margin: 1rem auto;
+        }
+
+        .subscribe-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .subscribe-input button {
+            padding: 0.8rem 1.5rem;
+            background: var(--color-accent);
+            color: var(--color-white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .subscribe-input button:hover {
+            background: #e8860a;
+        }
+
+        .about-section {
+            background: var(--color-white);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-section h2 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .author-info {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .author-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .author-text {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .author-text h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .author-text p {
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            background: var(--color-dark);
+            color: var(--color-white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .post-detail {
+                padding: 1.5rem;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧠 Brain Moments</h1>
+        <p>Tales from an International Student in Sports Medicine</p>
+        <p class="tagline">Relocation. Resilience. Real talk. From Leeds Beckett to the world.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a onclick="showSection('home')">Home</a></li>
+            <li><a onclick="showSection('blog')">Blog</a></li>
+            <li><a onclick="showSection('about')">About</a></li>
+            <li><a onclick="showSection('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- HOME SECTION -->
+        <section id="home" class="section">
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">International Student</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Brain Moments</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">MSc</div>
+                    <div class="stat-label">Sports Medicine @ Leeds Beckett</div>
+                </div>
+            </div>
+
+            <div class="about-section" style="margin-top: 2rem;">
+                <h2>Welcome to Brain Moments</h2>
+                <p>This is where I document the unfiltered, hilarious, and deeply real experiences of being an international student in Sports Medicine at Leeds Beckett University. From culture shock to exam panic to discovering why English tea is life-changing, these are the moments that don't make it into your personal statement.</p>
+                <p style="margin-top: 1rem;">Whether you're considering studying abroad, already on this journey, or just looking for a good laugh, you're in the right place.</p>
+            </div>
+        </section>
+
+        <!-- BLOG SECTION -->
+        <section id="blog" class="section hidden">
+            <h2 style="text-align: center; color: var(--color-primary); margin-bottom: 2rem;">Latest Brain Moments</h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterBlog('all')">All Posts</button>
+                <button class="filter-btn" onclick="filterBlog('relocation')">Relocation</button>
+                <button class="filter-btn" onclick="filterBlog('academics')">Academics</button>
+                <button class="filter-btn" onclick="filterBlog('sports-science')">Sports Science</button>
+                <button class="filter-btn" onclick="filterBlog('lifestyle')">Lifestyle</button>
+            </div>
+
+            <div class="blog-grid" id="blogGrid">
+                <!-- Blog cards will be generated here -->
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section hidden">
+            <div class="about-section">
+                <h2>About This Blog</h2>
+                <p>I'm a graduate student pursuing an MSc in Sports Medicine at Leeds Beckett University. Originally from India, I relocated to the UK to pursue my passion for sports science, biomechanics, and athlete performance. Along the way, I've experienced countless "brain moments" – those funny, confusing, enlightening, and sometimes chaotic experiences that come with studying abroad.</p>
+                
+                <div class="author-info">
+                    <div class="author-avatar">🏃</div>
+                    <div class="author-text">
+                        <h3>About Me</h3>
+                        <p><strong>Background:</strong> MBBS graduate from India | MSc Sports Medicine student at Leeds Beckett University | Content creator | Fitness enthusiast | Manchester United supporter</p>
+                        <p><strong>Interests:</strong> Sports biomechanics, athlete assessment, fitness training, content creation, social media strategy</p>
+                        <p><strong>This blog explores:</strong> International student experiences, relocation challenges, academic life in the UK, sports science insights, and finding your way in a new country</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2rem; color: var(--color-primary);">Why "Brain Moments"?</h3>
+                <p>Because being an international student means constantly having moments where your brain goes "Wait, what?" – whether it's adapting to a new academic system, understanding British humor, navigating the healthcare system, or realizing your sports medicine coursework is actually life-changing. These moments are confusing, funny, and ultimately, incredibly rewarding.</p>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section hidden">
+            <div class="post-detail" style="text-align: center;">
+                <h2>Get in Touch</h2>
+                <p style="color: var(--color-text-light); margin: 1.5rem 0;">Have a brain moment of your own? Want to collaborate? Drop me a message!</p>
+                
+                <form style="max-width: 500px; margin: 2rem auto; text-align: left;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--color-primary); font-weight: 600;">Name</label>
+                        <input type="text" placeholder="Your name" style="width: 100%; padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 4px; font-size: 0.95rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--color-primary); font-weight: 600;">Email</label>
+                        <input type="email" placeholder="your@email.com" style="width: 100%; padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 4px; font-size: 0.95rem;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; color: var(--color-primary); font-weight: 600;">Message</label>
+                        <textarea placeholder="Your message here..." rows="5" style="width: 100%; padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 4px; font-size: 0.95rem; font-family: inherit;"></textarea>
+                    </div>
+                    <button style="width: 100%; padding: 0.8rem; background: var(--color-primary); color: var(--color-white); border: none; border-radius: 4px; font-weight: 600; cursor: pointer; font-size: 1rem; transition: background 0.3s ease;" onmouseover="this.style.background='var(--color-primary-light)'" onmouseout="this.style.background='var(--color-primary)'">Send Message</button>
+                </form>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border);">
+                    <p style="color: var(--color-text-light);"><strong>Connect with me:</strong></p>
+                    <p style="margin-top: 1rem;">
+                        <a href="#" style="color: var(--color-primary); text-decoration: none; margin: 0 1rem; font-weight: 600;">Instagram</a>
+                        <a href="#" style="color: var(--color-primary); text-decoration: none; margin: 0 1rem; font-weight: 600;">Email</a>
+                        <a href="#" style="color: var(--color-primary); text-decoration: none; margin: 0 1rem; font-weight: 600;">LinkedIn</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBSCRIBE SECTION (on all pages) -->
+        <div class="subscribe-section">
+            <h3>Never Miss a Brain Moment</h3>
+            <p>Get new posts delivered to your inbox</p>
+            <div class="subscribe-input">
+                <input type="email" placeholder="Enter your email" />
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Brain Moments | International Student Chronicles</p>
+        <p>Based in Leeds, UK | MSc Sports Medicine @ Leeds Beckett University</p>
+        <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 1rem;">Real stories. Raw experiences. Relatable moments. 🌍</p>
+    </footer>
+
+    <script>
+        const blogPosts = [
+            {
+                id: 1,
+                title: "The Great UK Tea Discovery",
+                category: "lifestyle",
+                date: "Feb 2026",
+                excerpt: "I didn't understand the hype about English tea until I was stressed during exam season. Plot twist: it's now my survival mechanism.",
+                preview: "This is a story about cultural adaptation, unexpected comfort, and why my flat now has more tea varieties than my hometown supermarket had biscuits. Fair play to the British for this one."
+            },
+            {
+                id: 2,
+                title: "Biomechanics Brain Moment: When Your Dissertation Topic Breaks Your Brain",
+                category: "academics",
+                date: "Feb 2026",
+                excerpt: "Spending 4 hours analyzing running gait patterns, then realizing you've been measuring the wrong axis. Welcome to Sports Medicine research.",
+                preview: "The 2 AM realization that your entire analysis was based on the wrong coordinate system is a special kind of pain. But hey, at least I learned the correct method now... and saved my sanity just barely."
+            },
+            {
+                id: 3,
+                title: "From India to Leeds: The Relocation Reality Check",
+                category: "relocation",
+                date: "Jan 2026",
+                excerpt: "Nobody tells you about the small cultural shocks: saying 'please' seems aggressive, the weather is confusing, and adjusting to independent life hits different.",
+                preview: "Moving from India to Leeds wasn't just a change of location; it was a complete reset of my comfort zone. Here's what I learned about relocation, independence, and finding home in an unfamiliar place."
+            },
+            {
+                id: 4,
+                title: "Sports Science Study Hack: HIIT Your Exams",
+                category: "sports-science",
+                date: "Jan 2026",
+                excerpt: "Using high-intensity interval training principles to optimize study sessions. Your brain needs active recovery too.",
+                preview: "What if I told you the same principles we use to improve athletic performance could revolutionize how you study? This post explores evidence-based study techniques backed by sports science."
+            },
+            {
+                id: 5,
+                title: "The Academic Writing Brain Moment: Passive Voice Disasters",
+                category: "academics",
+                date: "Dec 2025",
+                excerpt: "Submitted an assignment only to realize I've been writing like a robot. Turns out, passive voice isn't always more 'academic'.",
+                preview: "Learning to write academically while maintaining your voice is harder than mastering quadriceps biomechanics. Spoiler alert: I'm still learning."
+            },
+            {
+                id: 6,
+                title: "Why International Students Make Great Content Creators",
+                category: "lifestyle",
+                date: "Dec 2025",
+                excerpt: "Navigating two cultures, two languages, and two completely different worlds gives you unique stories nobody else can tell.",
+                preview: "Being an international student isn't just a challenge – it's content gold. Here's why your relocation journey makes for authentic, relatable, engaging storytelling."
+            },
+            {
+                id: 7,
+                title: "Athlete Assessment: Reading Between the Data",
+                category: "sports-science",
+                date: "Dec 2025",
+                excerpt: "Numbers don't tell the whole story. What I learned about holistic athlete assessment in my first semester.",
+                preview: "A deep dive into why understanding the human side of sports medicine is just as important as understanding the biomechanics."
+            },
+            {
+                id: 8,
+                title: "The Leeds Beckett Library: A Student's Second Home",
+                category: "academics",
+                date: "Nov 2025",
+                excerpt: "Spending 8+ hours daily in the library taught me more about discipline, community, and British library culture than any course could.",
+                preview: "Academic libraries are underrated. This is my ode to the spaces that became my sanctuary, my study zone, and my unexpected social hub."
+            }
+        ];
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.classList.remove('hidden');
+                
+                // Generate blog grid if blog section
+                if (sectionId === 'blog') {
+                    renderBlogPosts('all');
+                }
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function filterBlog(category) {
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Render filtered posts
+            renderBlogPosts(category);
+        }
+
+        function renderBlogPosts(category) {
+            const grid = document.getElementById('blogGrid');
+            let filteredPosts = blogPosts;
+            
+            if (category !== 'all') {
+                filteredPosts = blogPosts.filter(post => post.category === category);
+            }
+            
+            grid.innerHTML = filteredPosts.map(post => `
+                <div class="blog-card" onclick="showPostDetail(${post.id})">
+                    <div class="blog-card-header">
+                        ${post.title}
+                    </div>
+                    <div class="blog-card-body">
+                        <div class="blog-card-meta">
+                            <span>${post.date}</span>
+                            <span class="blog-category">${post.category.replace('-', ' ').toUpperCase()}</span>
+                        </div>
+                        <p>${post.excerpt}</p>
+                        <a class="read-more">Read More →</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showPostDetail(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if (!post) return;
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Create post detail view
+            const container = document.querySelector('.container');
+            const detailHTML = `
+                <div class="post-detail">
+                    <h2>${post.title}</h2>
+                    <div class="post-detail-meta">
+                        <span>${post.date}</span> | 
+                        <span class="blog-category" style="margin-left: 1rem;">${post.category.replace('-', ' ').toUpperCase()}</span>
+                    </div>
+                    <div class="post-detail-content">
+                        <p>${post.preview}</p>
+                        <h3>More to come!</h3>
+                        <p>This blog is growing daily with new brain moments, research insights, and international student stories. Check back soon for the full post!</p>
+                    </div>
+                    <button onclick="showSection('blog')" style="padding: 0.8rem 1.5rem; background: var(--color-primary); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 600;">← Back to Blog</button>
+                </div>
+            `;
+            
+            // Temporarily show detail
+            const oldHTML = container.innerHTML;
+            container.innerHTML = detailHTML + (container.innerHTML.includes('subscribe-section') ? '' : '');
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Initialize
+        renderBlogPosts('all');
+    </script>
+</body>
+</html>
